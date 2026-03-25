@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lanka Lawns — Gardening & Landscaping</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Mono:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --moss: #2D4A1E;
+    --leaf: #4A7C3F;
+    --sage: #8FAF7E;
+    --cream: #F5F0E8;
+    --earth: #8B6B47;
+    --gold: #C8A84B;
+    --dark: #1A2812;
+    --mist: #E8EFE4;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 40px; height: 40px;
+    border: 1px solid var(--sage);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.25s ease, opacity 0.2s;
+    transform: translate(-14px, -14px);
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 3rem;
+    mix-blend-mode: normal;
+  }
+  nav::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(26,40,18,0.9), transparent);
+    pointer-events: none;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--cream);
+    text-decoration: none;
+    position: relative;
+    z-index: 1;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+    position: relative; z-index: 1;
+  }
+  .nav-links a {
+    color: var(--sage);
+    text-decoration: none;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 8rem 4rem 5rem 5rem;
+    position: relative; z-index: 2;
+  }
+  .hero-tag {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 7vw, 7rem);
+    font-weight: 900;
+    line-height: 0.9;
+    color: var(--cream);
+    margin-bottom: 2rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--sage);
+    display: block;
+  }
+  .hero-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--sage);
+    max-width: 380px;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+  .hero-cta {
+    display: flex; gap: 1.5rem; align-items: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 1rem 2.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--moss);
+    transform: translateX(-100%);
+    transition: transform 0.4s ease;
+  }
+  .btn-primary:hover::after { transform: translateX(0); }
+  .btn-primary span { position: relative; z-index: 1; }
+  .btn-primary:hover span { color: var(--cream); }
+
+  .btn-outline {
+    color: var(--cream);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.3s;
+  }
+  .btn-outline:hover { color: var(--gold); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-visual {
+    width: 100%; height: 100%;
+    background: linear-gradient(135deg, var(--moss) 0%, #1A3A12 50%, #0D1F09 100%);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* Botanical SVG decoration */
+  .botanical-bg {
+    position: absolute; inset: 0;
+    opacity: 0.12;
+  }
+
+  .hero-img-overlay {
+    position: absolute;
+    bottom: 3rem; left: -3rem;
+    background: var(--dark);
+    padding: 1.5rem 2rem;
+    border-left: 3px solid var(--gold);
+    animation: slideUp 1s ease 0.5s both;
+  }
+  .hero-stat { font-size: 2.5rem; font-weight: 900; font-family: 'Playfair Display', serif; color: var(--gold); }
+  .hero-stat-label { font-size: 0.55rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--sage); margin-top: 0.25rem; }
+
+  .hero-badge {
+    position: absolute;
+    top: 4rem; right: 3rem;
+    width: 100px; height: 100px;
+    border: 1px solid rgba(200,168,75,0.4);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-direction: column;
+    text-align: center;
+    animation: spin 20s linear infinite;
+  }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  .hero-badge-inner {
+    animation: counterSpin 20s linear infinite;
+    text-align: center;
+  }
+  @keyframes counterSpin { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+  .hero-badge-inner .rating { font-size: 1.5rem; font-family: 'Playfair Display', serif; color: var(--gold); font-weight: 700; display: block; }
+  .hero-badge-inner .rating-label { font-size: 0.45rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); display: block; }
+
+  /* Scrolling ticker */
+  .ticker {
+    background: var(--gold);
+    color: var(--dark);
+    padding: 0.75rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .ticker-inner {
+    display: inline-flex;
+    animation: ticker 25s linear infinite;
+  }
+  .ticker-item {
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 0 3rem;
+  }
+  .ticker-sep {
+    color: rgba(26,40,18,0.4);
+    padding: 0 0.5rem;
+  }
+  @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ABOUT */
+  .about {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 80vh;
+    position: relative;
+  }
+  .about-visual {
+    background: var(--moss);
+    position: relative;
+    overflow: hidden;
+    min-height: 500px;
+  }
+  .about-pattern {
+    position: absolute; inset: 0;
+    background-image: 
+      repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 41px),
+      repeating-linear-gradient(-45deg, transparent, transparent 40px, rgba(255,255,255,0.02) 40px, rgba(255,255,255,0.02) 41px);
+  }
+  .about-large-text {
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 12rem;
+    font-weight: 900;
+    font-style: italic;
+    color: rgba(255,255,255,0.04);
+    bottom: -2rem;
+    left: -2rem;
+    line-height: 1;
+  }
+  .about-leaf {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .about-content {
+    padding: 6rem 5rem;
+    display: flex; flex-direction: column; justify-content: center;
+    background: var(--dark);
+  }
+  .section-label {
+    font-size: 0.55rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1; height: 1px;
+    background: rgba(200,168,75,0.3);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--sage); }
+  .section-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: rgba(245,240,232,0.7);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+  .about-details {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;
+  }
+  .detail-item {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 1rem;
+  }
+  .detail-label { font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem; }
+  .detail-value { font-size: 0.8rem; color: var(--cream); }
+
+  /* SERVICES */
+  .services {
+    padding: 8rem 5rem;
+    background: var(--cream);
+  }
+  .services-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+  .services-header .section-label { color: var(--moss); }
+  .services-header .section-label::after { background: rgba(45,74,30,0.2); }
+  .services-header .section-title { color: var(--dark); margin-bottom: 0; }
+  .services-header .section-title em { color: var(--leaf); }
+  .services-count {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(45,74,30,0.1);
+    line-height: 1;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid rgba(45,74,30,0.15);
+  }
+  .service-card {
+    padding: 3rem 2.5rem;
+    border-right: 1px solid rgba(45,74,30,0.15);
+    border-bottom: 1px solid rgba(45,74,30,0.15);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    cursor: none;
+  }
+  .service-card:nth-child(3n) { border-right: none; }
+  .service-card:nth-last-child(-n+3) { border-bottom: none; }
+  .service-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--moss);
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.77,0,0.175,1);
+  }
+  .service-card:hover::before { transform: translateY(0); }
+  .service-card:hover .service-num { color: rgba(255,255,255,0.1); }
+  .service-card:hover .service-name { color: var(--cream); }
+  .service-card:hover .service-desc { color: var(--sage); }
+  .service-card:hover .service-icon svg path, 
+  .service-card:hover .service-icon svg circle,
+  .service-card:hover .service-icon svg line { stroke: var(--gold); }
+
+  .service-num {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: rgba(45,74,30,0.35);
+    margin-bottom: 2rem;
+    transition: color 0.4s;
+    position: relative; z-index: 1;
+  }
+  .service-icon {
+    margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.75rem;
+    transition: color 0.4s;
+    position: relative; z-index: 1;
+  }
+  .service-desc {
+    font-size: 0.7rem;
+    line-height: 1.7;
+    color: rgba(26,40,18,0.6);
+    transition: color 0.4s;
+    position: relative; z-index: 1;
+  }
+
+  /* GALLERY */
+  .gallery {
+    padding: 8rem 0 0;
+    background: var(--dark);
+    overflow: hidden;
+  }
+  .gallery-header {
+    padding: 0 5rem;
+    margin-bottom: 4rem;
+    display: flex; align-items: flex-end; justify-content: space-between;
+  }
+  .gallery-scroll {
+    display: flex;
+    gap: 1.5rem;
+    padding: 0 5rem 5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    cursor: grab;
+  }
+  .gallery-scroll::-webkit-scrollbar { display: none; }
+  .gallery-item {
+    flex: 0 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+  .gallery-item:nth-child(odd) { width: 320px; height: 420px; }
+  .gallery-item:nth-child(even) { width: 280px; height: 360px; margin-top: 3rem; }
+  .gallery-img-bg {
+    width: 100%; height: 100%;
+    transition: transform 0.6s ease;
+  }
+  .gallery-item:hover .gallery-img-bg { transform: scale(1.05); }
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,40,18,0.8), transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+    display: flex; align-items: flex-end;
+    padding: 1.5rem;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cream);
+  }
+
+  /* PROCESS */
+  .process {
+    padding: 8rem 5rem;
+    background: var(--moss);
+    position: relative;
+    overflow: hidden;
+  }
+  .process::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -20%;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .process::after {
+    content: '';
+    position: absolute;
+    top: -20%; right: -10%;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .process-header { margin-bottom: 4rem; }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+    position: relative; z-index: 1;
+  }
+  .process-step { position: relative; }
+  .process-step::after {
+    content: '→';
+    position: absolute;
+    top: 1rem; right: -1.5rem;
+    color: rgba(200,168,75,0.3);
+    font-size: 1.2rem;
+  }
+  .process-step:last-child::after { display: none; }
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: rgba(255,255,255,0.07);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 0.75rem;
+  }
+  .step-desc {
+    font-size: 0.7rem;
+    line-height: 1.7;
+    color: rgba(245,240,232,0.55);
+  }
+  .step-line {
+    width: 30px; height: 2px;
+    background: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  /* TESTIMONIALS */
+  .testimonials {
+    padding: 8rem 5rem;
+    background: var(--dark);
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+  .testimonial-main {
+    background: var(--moss);
+    padding: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .testimonial-main::before {
+    content: '"';
+    font-family: 'Playfair Display', serif;
+    font-size: 15rem;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    top: -3rem; left: 1rem;
+    line-height: 1;
+  }
+  .testimonial-secondary {
+    display: flex; flex-direction: column; gap: 2rem;
+  }
+  .testimonial-sm {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 2rem;
+    flex: 1;
+    position: relative;
+  }
+  .stars {
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+  }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: var(--cream);
+    font-weight: 300;
+    position: relative; z-index: 1;
+    margin-bottom: 2rem;
+  }
+  .testimonial-sm .testimonial-text { font-size: 0.95rem; margin-bottom: 1.5rem; }
+  .reviewer { display: flex; align-items: center; gap: 1rem; }
+  .reviewer-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--leaf);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--cream);
+    flex-shrink: 0;
+  }
+  .reviewer-name { font-size: 0.7rem; letter-spacing: 0.1em; color: var(--cream); margin-bottom: 0.2rem; }
+  .reviewer-loc { font-size: 0.55rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sage); }
+
+  /* CTA */
+  .cta {
+    background: var(--gold);
+    padding: 8rem 5rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta::before {
+    content: 'LANKA LAWNS';
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    font-weight: 900;
+    position: absolute;
+    bottom: -2rem; right: 0;
+    color: rgba(26,40,18,0.06);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .cta-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    color: var(--dark);
+    line-height: 1;
+  }
+  .cta-title em { font-style: italic; display: block; }
+  .cta-right { position: relative; z-index: 1; }
+  .cta-contact {
+    display: flex; flex-direction: column; gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    border-bottom: 1px solid rgba(26,40,18,0.15);
+    padding-bottom: 1.5rem;
+  }
+  .contact-label { font-size: 0.55rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(26,40,18,0.5); margin-bottom: 0.3rem; }
+  .contact-val { font-size: 0.85rem; color: var(--dark); font-weight: 500; }
+  .contact-icon { color: var(--dark); margin-top: 0.2rem; flex-shrink: 0; }
+  .btn-dark {
+    background: var(--dark);
+    color: var(--gold);
+    padding: 1rem 2.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-block;
+    transition: all 0.3s;
+  }
+  .btn-dark:hover { background: var(--moss); color: var(--cream); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 3rem 5rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--cream);
+    letter-spacing: 0.1em;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy {
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    color: rgba(245,240,232,0.3);
+    text-transform: uppercase;
+  }
+  .footer-hours {
+    font-size: 0.6rem;
+    color: var(--sage);
+    text-align: right;
+  }
+  .footer-hours strong { color: var(--gold); display: block; margin-bottom: 0.2rem; }
+
+  /* ANIMATIONS */
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Leaf float animation */
+  @keyframes floatLeaf {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    33% { transform: translateY(-15px) rotate(5deg); }
+    66% { transform: translateY(-8px) rotate(-3deg); }
+  }
+  .float { animation: floatLeaf 6s ease-in-out infinite; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .about { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .cta { grid-template-columns: 1fr; }
+    nav { padding: 1.5rem 2rem; }
+    .nav-links { display: none; }
+    .hero-left, .about-content, .services, .gallery-header, .gallery-scroll, .process, .testimonials, .cta, footer { padding-left: 2rem; padding-right: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Lanka <span>Lawns</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Est. Wellampitiya, Sri Lanka</div>
+    <h1 class="hero-title">
+      Living<br>Spaces
+      <em>Designed.</em>
+    </h1>
+    <p class="hero-desc">Expert gardening, lawn care and landscaping transforming your outdoor space into a living masterpiece.</p>
+    <div class="hero-cta">
+      <a href="tel:0775648998" class="btn-primary"><span>Call Now: 077 564 8998</span></a>
+      <a href="#services" class="btn-outline">Our Services →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <!-- Botanical SVG Background -->
+      <svg class="botanical-bg" viewBox="0 0 600 700" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g stroke="#8FAF7E" stroke-width="0.8">
+          <!-- Large fern -->
+          <path d="M300 650 Q300 400 300 200"/>
+          <path d="M300 580 Q260 540 220 510 Q200 495 185 480"/>
+          <path d="M300 540 Q340 500 380 470 Q400 455 415 440"/>
+          <path d="M300 500 Q255 455 210 430 Q190 415 172 400"/>
+          <path d="M300 460 Q345 415 385 390 Q405 375 420 360"/>
+          <path d="M300 420 Q260 370 225 345 Q205 330 188 318"/>
+          <path d="M300 380 Q335 335 368 310 Q388 295 402 283"/>
+          <path d="M300 340 Q268 295 238 272 Q220 258 205 248"/>
+          <path d="M300 300 Q328 258 354 236 Q370 223 383 213"/>
+          <!-- Small branch -->
+          <path d="M220 510 Q200 490 195 465 Q192 445 196 425"/>
+          <path d="M415 440 Q430 420 427 395 Q424 372 415 352"/>
+          <path d="M185 480 Q175 460 178 438 Q181 418 190 400"/>
+          <!-- Leaves -->
+          <ellipse cx="190" cy="480" rx="25" ry="10" transform="rotate(-35, 190, 480)"/>
+          <ellipse cx="418" cy="440" rx="28" ry="11" transform="rotate(35, 418, 440)"/>
+          <ellipse cx="172" cy="400" rx="22" ry="9" transform="rotate(-40, 172, 400)"/>
+          <ellipse cx="422" cy="360" rx="26" ry="10" transform="rotate(40, 422, 360)"/>
+          <ellipse cx="188" cy="318" rx="20" ry="8" transform="rotate(-35, 188, 318)"/>
+          <ellipse cx="404" cy="283" rx="23" ry="9" transform="rotate(38, 404, 283)"/>
+        </g>
+        <!-- Circular botanical border -->
+        <circle cx="300" cy="350" r="250" stroke="#4A7C3F" stroke-width="0.5" stroke-dasharray="4 8"/>
+        <circle cx="300" cy="350" r="200" stroke="#2D4A1E" stroke-width="0.5" stroke-dasharray="2 12"/>
+      </svg>
+
+      <!-- Central leaf icon -->
+      <svg class="float" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60 10 C80 25, 110 50, 100 85 C90 105, 65 112, 45 100 C25 88, 15 60, 30 35 C45 15, 55 10, 60 10Z" fill="rgba(74,124,63,0.3)" stroke="#8FAF7E" stroke-width="1.5"/>
+        <path d="M60 10 L60 100" stroke="#8FAF7E" stroke-width="1"/>
+        <path d="M60 40 Q45 50 35 60" stroke="#8FAF7E" stroke-width="0.8" stroke-dasharray="2 3"/>
+        <path d="M60 55 Q72 62 80 72" stroke="#8FAF7E" stroke-width="0.8" stroke-dasharray="2 3"/>
+        <path d="M60 70 Q50 77 44 85" stroke="#8FAF7E" stroke-width="0.8" stroke-dasharray="2 3"/>
+      </svg>
+
+      <div class="hero-img-overlay">
+        <div class="hero-stat">17+</div>
+        <div class="hero-stat-label">Projects Completed</div>
+      </div>
+
+      <div class="hero-badge">
+        <div class="hero-badge-inner">
+          <span class="rating">4.4</span>
+          <span class="rating-label">Rating</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Garden Design <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Lawn Care <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Landscaping <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Tree Trimming <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Irrigation Systems <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Outdoor Lighting <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Paving & Pathways <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Water Features <span class="ticker-sep">✦</span></span>
+    <!-- Duplicate for seamless loop -->
+    <span class="ticker-item">Garden Design <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Lawn Care <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Landscaping <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Tree Trimming <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Irrigation Systems <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Outdoor Lighting <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Paving & Pathways <span class="ticker-sep">✦</span></span>
+    <span class="ticker-item">Water Features <span class="ticker-sep">✦</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-visual">
+    <div class="about-pattern"></div>
+    <div class="about-large-text">Green</div>
+    <div class="about-leaf">
+      <svg width="240" height="280" viewBox="0 0 240 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Tropical leaf -->
+        <path d="M120 20 C155 45, 220 100, 210 180 C200 240, 150 270, 110 255 C70 240, 30 195, 35 135 C40 75, 80 20, 120 20Z" fill="rgba(74,124,63,0.2)" stroke="rgba(143,175,126,0.6)" stroke-width="1.5"/>
+        <path d="M120 20 L110 255" stroke="rgba(143,175,126,0.5)" stroke-width="1.5"/>
+        <path d="M115 70 Q90 85 78 100" stroke="rgba(143,175,126,0.35)" stroke-width="1"/>
+        <path d="M112 100 Q155 112 165 130" stroke="rgba(143,175,126,0.35)" stroke-width="1"/>
+        <path d="M113 130 Q88 145 80 162" stroke="rgba(143,175,126,0.35)" stroke-width="1"/>
+        <path d="M112 160 Q148 170 155 185" stroke="rgba(143,175,126,0.35)" stroke-width="1"/>
+        <path d="M111 190 Q92 203 88 218" stroke="rgba(143,175,126,0.35)" stroke-width="1"/>
+        <!-- Smaller accent leaves -->
+        <path d="M50 80 C60 65, 85 62, 88 80 C91 95, 75 105, 60 100 C48 95, 44 90, 50 80Z" fill="rgba(74,124,63,0.15)" stroke="rgba(143,175,126,0.4)" stroke-width="1"/>
+        <path d="M180 140 C195 128, 215 130, 212 148 C209 163, 193 168, 180 160 C169 154, 168 148, 180 140Z" fill="rgba(74,124,63,0.15)" stroke="rgba(143,175,126,0.4)" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+  <div class="about-content reveal">
+    <div class="section-label">Who We Are</div>
+    <h2 class="section-title">Crafting<br><em>Green Sanctuaries</em></h2>
+    <p class="section-body">Based in Wellampitiya, Lanka Lawns brings over a decade of expertise in transforming outdoor spaces across Sri Lanka. From intimate home gardens to expansive commercial landscapes, we blend artistry with horticultural science.</p>
+    <div class="about-details">
+      <div class="detail-item">
+        <div class="detail-label">Location</div>
+        <div class="detail-value">266 Avissawella Rd,<br>Wellampitiya 10600</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Hours</div>
+        <div class="detail-value">Open 24 Hours</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Contact</div>
+        <div class="detail-value">077 564 8998</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Rating</div>
+        <div class="detail-value">4.4 ★ · 7 Reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Our <em>Services</em></h2>
+    </div>
+    <div class="services-count">06</div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-num">01</div>
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M16 4 C20 8, 28 14, 26 22 C24 28, 18 30, 13 27 C8 24, 5 17, 8 11 C11 6, 14 4, 16 4Z" stroke="#2D4A1E" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="16" y1="4" x2="14" y2="27" stroke="#2D4A1E" stroke-width="1" stroke-dasharray="2 2"/>
+        </svg>
+      </div>
+      <div class="service-name">Garden Design</div>
+      <div class="service-desc">Bespoke garden layouts tailored to your space, lifestyle and aesthetic vision. From concept to full planting plan.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">02</div>
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="22" width="24" height="4" rx="1" stroke="#2D4A1E" stroke-width="1.5"/>
+          <path d="M8 22 L8 16 M12 22 L12 14 M16 22 L16 12 M20 22 L20 15 M24 22 L24 17" stroke="#2D4A1E" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="service-name">Lawn Care & Mowing</div>
+      <div class="service-desc">Professional lawn maintenance keeping your turf lush, level and vibrant through the seasons.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">03</div>
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="12" r="7" stroke="#2D4A1E" stroke-width="1.5"/>
+          <path d="M16 19 L16 28" stroke="#2D4A1E" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M12 24 Q16 22 20 24" stroke="#2D4A1E" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="service-name">Tree & Shrub Shaping</div>
+      <div class="service-desc">Artistic pruning and topiary work to sculpt your greenery into elegant forms that complement your landscape.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">04</div>
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 26 L6 8 M6 12 Q12 8 18 12 Q24 16 26 10" stroke="#2D4A1E" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="26" cy="9" r="2" stroke="#2D4A1E" stroke-width="1.5"/>
+          <path d="M6 20 Q11 16 16 20 Q21 24 26 20" stroke="#2D4A1E" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 2"/>
+        </svg>
+      </div>
+      <div class="service-name">Irrigation Systems</div>
+      <div class="service-desc">Smart watering solutions designed for efficiency. Drip lines, sprinkler systems and timer-controlled networks.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">05</div>
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 26 Q10 20 16 22 Q22 24 26 18" stroke="#2D4A1E" stroke-width="1.5" stroke-linecap="round"/>
+          <rect x="4" y="24" width="24" height="3" rx="1" stroke="#2D4A1E" stroke-width="1.5"/>
+          <path d="M10 24 L8 18 L14 20 L12 14 L18 17 L16 11" stroke="#2D4A1E" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="service-name">Paving & Pathways</div>
+      <div class="service-desc">Natural stone, brick and concrete pathways that guide visitors through your landscape with style and purpose.</div>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-num">06</div>
+      <div class="service-icon">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="16" cy="16" r="4" stroke="#2D4A1E" stroke-width="1.5"/>
+          <path d="M16 6 L16 3 M16 29 L16 26 M6 16 L3 16 M29 16 L26 16 M9 9 L7 7 M25 25 L23 23 M23 9 L25 7 M7 25 L9 23" stroke="#2D4A1E" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="service-name">Water Features</div>
+      <div class="service-desc">Ponds, fountains and water walls that add movement, sound and a meditative quality to your outdoor retreat.</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-header">
+    <div>
+      <div class="section-label">Our Work</div>
+      <h2 class="section-title reveal">Portfolio <em style="color:var(--sage)">Gallery</em></h2>
+    </div>
+    <p style="font-size:0.65rem;color:var(--sage);letter-spacing:0.1em;">← Scroll to explore →</p>
+  </div>
+  <div class="gallery-scroll" id="galleryScroll">
+    <!-- Gallery items with SVG botanical illustrations as placeholders -->
+    <div class="gallery-item">
+      <div class="gallery-img-bg" style="background: linear-gradient(145deg, #1A3A12, #2D4A1E); display:flex;align-items:center;justify-content:center;">
+        <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="45" stroke="rgba(143,175,126,0.3)" stroke-width="1"/>
+          <path d="M60 15 C75 30, 100 55, 90 85 C80 108, 55 115, 38 103 C20 90, 14 65, 28 42 C42 20, 55 15, 60 15Z" fill="rgba(74,124,63,0.4)" stroke="rgba(143,175,126,0.8)" stroke-width="1.5"/>
+          <path d="M60 15 L55 103" stroke="rgba(143,175,126,0.5)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="gallery-overlay"><div class="gallery-label">Tropical Garden Design</div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-img-bg" style="background: linear-gradient(145deg, #2D4A1E, #4A7C3F); display:flex;align-items:center;justify-content:center;">
+        <svg width="140" height="100" viewBox="0 0 140 100" fill="none">
+          <rect x="10" y="60" width="120" height="30" fill="rgba(74,124,63,0.4)" stroke="rgba(143,175,126,0.6)" stroke-width="1"/>
+          <path d="M20 60 L20 30 M35 60 L35 20 M50 60 L50 25 M65 60 L65 15 M80 60 L80 22 M95 60 L95 28 M110 60 L110 32 M125 60 L125 35" stroke="rgba(143,175,126,0.8)" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="gallery-overlay"><div class="gallery-label">Lawn Maintenance</div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-img-bg" style="background: linear-gradient(145deg, #0D1F09, #1A3A12); display:flex;align-items:center;justify-content:center;">
+        <svg width="130" height="130" viewBox="0 0 130 130" fill="none">
+          <circle cx="65" cy="50" r="30" fill="rgba(74,124,63,0.3)" stroke="rgba(143,175,126,0.7)" stroke-width="1.5"/>
+          <path d="M65 80 L65 115" stroke="rgba(143,175,126,0.7)" stroke-width="2" stroke-linecap="round"/>
+          <path d="M50 100 Q65 95 80 100" stroke="rgba(143,175,126,0.5)" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="65" cy="50" r="15" fill="rgba(200,168,75,0.15)" stroke="rgba(200,168,75,0.4)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="gallery-overlay"><div class="gallery-label">Topiary & Sculpting</div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-img-bg" style="background: linear-gradient(145deg, #3A6030, #2D4A1E); display:flex;align-items:center;justify-content:center;">
+        <svg width="120" height="100" viewBox="0 0 120 100" fill="none">
+          <path d="M10 85 Q30 65 50 75 Q70 85 90 65 Q110 45 115 55" stroke="rgba(143,175,126,0.8)" stroke-width="2" stroke-linecap="round" fill="none"/>
+          <circle cx="115" cy="54" r="8" fill="rgba(200,168,75,0.3)" stroke="rgba(200,168,75,0.7)" stroke-width="1.5"/>
+          <path d="M10 90 L110 90" stroke="rgba(143,175,126,0.4)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="gallery-overlay"><div class="gallery-label">Irrigation Installation</div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-img-bg" style="background: linear-gradient(145deg, #1A3A12, #0D2A0A); display:flex;align-items:center;justify-content:center;">
+        <svg width="130" height="120" viewBox="0 0 130 120" fill="none">
+          <rect x="20" y="70" width="90" height="12" rx="2" fill="rgba(139,107,71,0.5)" stroke="rgba(200,168,75,0.5)" stroke-width="1"/>
+          <rect x="25" y="55" width="80" height="15" rx="2" fill="rgba(139,107,71,0.4)" stroke="rgba(200,168,75,0.4)" stroke-width="1"/>
+          <rect x="35" y="42" width="60" height="13" rx="2" fill="rgba(139,107,71,0.3)" stroke="rgba(200,168,75,0.35)" stroke-width="1"/>
+          <path d="M30 70 Q30 50 40 35 M100 70 Q100 50 90 35" stroke="rgba(143,175,126,0.4)" stroke-width="1" stroke-dasharray="3 3"/>
+        </svg>
+      </div>
+      <div class="gallery-overlay"><div class="gallery-label">Stone Pathway</div></div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-img-bg" style="background: linear-gradient(145deg, #2D4A1E, #1A3A12); display:flex;align-items:center;justify-content:center;">
+        <svg width="110" height="120" viewBox="0 0 110 120" fill="none">
+          <ellipse cx="55" cy="80" rx="35" ry="20" fill="rgba(30,80,120,0.3)" stroke="rgba(100,160,200,0.5)" stroke-width="1.5"/>
+          <path d="M55 80 L55 40" stroke="rgba(100,160,200,0.6)" stroke-width="1.5"/>
+          <path d="M40 50 Q55 35 70 50" fill="none" stroke="rgba(100,160,200,0.4)" stroke-width="1"/>
+          <circle cx="55" cy="38" r="5" fill="rgba(100,160,200,0.4)" stroke="rgba(100,160,200,0.8)" stroke-width="1"/>
+          <!-- ripple rings -->
+          <ellipse cx="55" cy="80" rx="20" ry="11" stroke="rgba(100,160,200,0.25)" stroke-width="1"/>
+          <ellipse cx="55" cy="80" rx="10" ry="5" stroke="rgba(100,160,200,0.2)" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="gallery-overlay"><div class="gallery-label">Water Feature</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="process-header">
+    <div class="section-label" style="color:var(--gold);">How We Work</div>
+    <h2 class="section-title reveal">From Vision<br><em>to Reality</em></h2>
+  </div>
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-num">01</div>
+      <div class="step-line"></div>
+      <div class="step-title">Consultation</div>
+      <div class="step-desc">We visit your site, understand your vision, assess soil and sun conditions, and discuss your budget and timeline.</div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">02</div>
+      <div class="step-line"></div>
+      <div class="step-title">Design & Plan</div>
+      <div class="step-desc">Our designers create a detailed plan with plant selections, hardscaping layouts, and irrigation design tailored to your space.</div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">03</div>
+      <div class="step-line"></div>
+      <div class="step-title">Installation</div>
+      <div class="step-desc">Our skilled team brings the plan to life with precision — from ground preparation to final planting and feature installation.</div>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">04</div>
+      <div class="step-line"></div>
+      <div class="step-title">Ongoing Care</div>
+      <div class="step-desc">We offer seasonal maintenance packages to keep your landscape in pristine condition year-round.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="section-label">What Clients Say</div>
+  <h2 class="section-title reveal">Real <em style="color:var(--sage)">Experiences</em></h2>
+  <div class="testimonials-grid">
+    <div class="testimonial-main reveal">
+      <div class="stars">★ ★ ★ ★ ★</div>
+      <p class="testimonial-text">The team completely transformed our bare backyard into a lush tropical retreat. Their attention to plant selection, drainage and lighting placement was exceptional. Every morning I have coffee looking at what they created — truly life-changing work.</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">P</div>
+        <div>
+          <div class="reviewer-name">Priya M.</div>
+          <div class="reviewer-loc">Wellampitiya</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-secondary">
+      <div class="testimonial-sm reveal">
+        <div class="stars">★ ★ ★ ★ ★</div>
+        <p class="testimonial-text">Incredibly professional service. Called them at odd hours and they were always available. The garden design exceeded every expectation.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">R</div>
+          <div>
+            <div class="reviewer-name">Ranil S.</div>
+            <div class="reviewer-loc">Kotikawatta</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-sm reveal">
+        <div class="stars">★ ★ ★ ★</div>
+        <p class="testimonial-text">Very knowledgeable about tropical plants. Installed a beautiful water feature and drip irrigation system. Highly recommended for Colombo area.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">A</div>
+          <div>
+            <div class="reviewer-name">Anjali P.</div>
+            <div class="reviewer-loc">Colombo 05</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div>
+    <h2 class="cta-title">
+      Ready to<br>
+      <em>Grow Something</em>
+      Beautiful?
+    </h2>
+  </div>
+  <div class="cta-right">
+    <div class="cta-contact">
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 1C5.7 1 3 3.7 3 7c0 4 6 10 6 10s6-6 6-10c0-3.3-2.7-6-6-6z" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="9" cy="7" r="2" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-val">266 Avissawella Rd, Wellampitiya 10600</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M3 3h3l1.5 3.5-1.75 1.25C6.8 9.6 8.4 11.2 10.25 12.25L11.5 10.5 15 12v3c0 1.1-.9 2-2 2C5.9 17 1 12.1 1 6c0-1.1.9-2 2-2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-val">077 564 8998</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M9 5v4l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <div class="contact-label">Hours</div>
+          <div class="contact-val">Open 24 Hours, 7 Days</div>
+        </div>
+      </div>
+    </div>
+    <a href="tel:0775648998" class="btn-dark">Get a Free Quote →</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Lanka <span>Lawns</span></div>
+  <div class="footer-copy">© 2025 Lanka Lawns Gardening & Landscaping</div>
+  <div class="footer-hours">
+    <strong>Open 24/7</strong>
+    Wellampitiya, Sri Lanka
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mouseX = 0, mouseY = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.transform = `translate(${e.clientX - 6}px, ${e.clientY - 6}px)`;
+    ring.style.transform = `translate(${e.clientX - 20}px, ${e.clientY - 20}px)`;
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 100);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Gallery drag scroll
+  const galleryScroll = document.getElementById('galleryScroll');
+  let isDown = false, startX, scrollLeft;
+  galleryScroll.addEventListener('mousedown', (e) => {
+    isDown = true;
+    galleryScroll.style.cursor = 'grabbing';
+    startX = e.pageX - galleryScroll.offsetLeft;
+    scrollLeft = galleryScroll.scrollLeft;
+  });
+  galleryScroll.addEventListener('mouseleave', () => { isDown = false; galleryScroll.style.cursor = 'grab'; });
+  galleryScroll.addEventListener('mouseup', () => { isDown = false; galleryScroll.style.cursor = 'grab'; });
+  galleryScroll.addEventListener('mousemove', (e) => {
+    if (!isDown) return;
+    e.preventDefault();
+    const x = e.pageX - galleryScroll.offsetLeft;
+    const walk = (x - startX) * 2;
+    galleryScroll.scrollLeft = scrollLeft - walk;
+  });
+
+  // Stagger service cards
+  const cards = document.querySelectorAll('.service-card');
+  const cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const idx = [...cards].indexOf(entry.target);
+        setTimeout(() => {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }, idx * 100);
+        cardObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  cards.forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(30px)';
+    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    cardObserver.observe(card);
+  });
+</script>
+</body>
+</html>
